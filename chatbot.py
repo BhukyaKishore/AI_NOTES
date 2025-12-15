@@ -56,7 +56,7 @@ def get_session_history(session_id: str):
 with_message_history = RunnableWithMessageHistory(
     chain,
     get_session_history,
-    input_messages_key="question",
+    input_messages_LangGraph="question",
     history_messages_key="history",
 )
 
