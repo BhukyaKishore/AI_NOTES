@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MHK Tech Inc - Innovate. Accelerate. Transform.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="design3_style.css">
+</head>
+
+<body>
+    <!-- Gradient Background Animation -->
+    <div class="gradient-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <canvas id="particles-canvas"></canvas>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="premium-nav">
+        <div class="nav-wrapper">
+            <div class="brand">
+                <div class="brand-icon">
+                    <div class="cube-3d">
+                        <div class="cube-face front"></div>
+                        <div class="cube-face back"></div>
+                        <div class="cube-face right"></div>
+                        <div class="cube-face left"></div>
+                        <div class="cube-face top"></div>
+                        <div class="cube-face bottom"></div>
+                    </div>
+                </div>
+                <span class="brand-text">MHK Tech</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#innovation">Innovation</a></li>
+                <li><a href="#contact" class="nav-action">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    Next-Gen Technology Partner
+                </div>
+                <h1 class="hero-heading">
+                    <span class="word fade-in-up">Innovate.</span>
+                    <span class="word fade-in-up delay-1">Accelerate.</span>
+                    <span class="word fade-in-up delay-2 gradient-word">Transform.</span>
+                </h1>
+                <p class="hero-description">
+                    Pioneering AI and Data Technologies. We empower clients to realize the full power of data through
+                    innovative solutions and cutting-edge technology.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn-gradient">Explore Solutions</button>
+                    <button class="btn-outline">
+                        <span>Watch Demo</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7 4L14 10L7 16" stroke="currentColor" stroke-width="2" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="hero-metrics">
+                    <div class="metric">
+                        <div class="metric-value" data-value="500">0</div>
+                        <div class="metric-label">Projects Delivered</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value" data-value="150">0</div>
+                        <div class="metric-label">AI Models</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value" data-value="98">0</div>
+                        <div class="metric-label">Client Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-scene">
+                    <div class="iso-server server-1"></div>
+                    <div class="iso-server server-2"></div>
+                    <div class="iso-chip"></div>
+                    <div class="iso-cloud"></div>
+                    <div class="connection-lines"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="solutions" id="solutions">
+        <div class="section-intro">
+            <h2 class="section-heading">Our <span class="gradient-word">Solutions</span></h2>
+            <p class="section-subheading">Comprehensive technology services designed for modern enterprises</p>
+        </div>
+
+        <div class="solutions-grid">
+            <div class="solution-card" style="--card-delay: 0.1s">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-icon-wrapper">
+                        <div class="card-icon">🧠</div>
+                    </div>
+                    <h3 class="card-title">AI Solutions</h3>
+                    <p class="card-description">Drive innovation and stay ahead of the competition with advanced AI</p>
+                    <ul class="feature-list">
+                        <li>Machine Learning & Deep Learning</li>
+                        <li>Natural Language Processing</li>
+                        <li>Computer Vision</li>
+                        <li>Predictive Analytics</li>
+                    </ul>
+                    <a href="#" class="card-link">
+                        Learn More
+                        <span class="arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="solution-card" style="--card-delay: 0.2s">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-icon-wrapper">
+                        <div class="card-icon">☁️</div>
+                    </div>
+                    <h3 class="card-title">Cloud Solutions</h3>
+                    <p class="card-description">Streamline and scale business operations with cloud infrastructure</p>
+                    <ul class="feature-list">
+                        <li>AWS & Azure Development</li>
+                        <li>Cloud Migration Services</li>
+                        <li>Hybrid Cloud Solutions</li>
+                        <li>Security & Compliance</li>
+                    </ul>
+                    <a href="#" class="card-link">
+                        Learn More
+                        <span class="arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="solution-card" style="--card-delay: 0.3s">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-icon-wrapper">
+                        <div class="card-icon">📊</div>
+                    </div>
+                    <h3 class="card-title">Data Engineering</h3>
+                    <p class="card-description">Manage, process and analyze your data at scale</p>
+                    <ul class="feature-list">
+                        <li>Real-time Data Streaming</li>
+                        <li>ETL & Data Integration</li>
+                        <li>Data Lake Architecture</li>
+                        <li>BI & Advanced Analytics</li>
+                    </ul>
+                    <a href="#" class="card-link">
+                        Learn More
+                        <span class="arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="solution-card" style="--card-delay: 0.4s">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-icon-wrapper">
+                        <div class="card-icon">⚙️</div>
+                    </div>
+                    <h3 class="card-title">IT Services</h3>
+                    <p class="card-description">Boost productivity and minimize downtime with comprehensive IT</p>
+                    <ul class="feature-list">
+                        <li>Managed IT Services</li>
+                        <li>Strategic Consulting</li>
+                        <li>Application Development</li>
+                        <li>24/7 Support & Maintenance</li>
+                    </ul>
+                    <a href="#" class="card-link">
+                        Learn More
+                        <span class="arrow">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How We Work Section -->
+    <section class="process" id="innovation">
+        <h2 class="section-heading">How We <span class="gradient-word">Accelerate</span> Your Transformation</h2>
+        <div class="process-timeline">
+            <div class="process-step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h3>Consulting</h3>
+                    <p>We excel in delivering efficient and custom-made solutions to specific business requirements</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h3>Collaboration</h3>
+                    <p>MHK teams collaborate with your team to align business requirements and achieve shared goals</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h3>End to End Solutions</h3>
+                    <p>Comprehensive data management, analysis, and ML/AI engineering services from start to finish</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h3>Adaptive Model</h3>
+                    <p>Looking for something unique? We're always ready for the next challenge. Let's build it together
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant Chatbot -->
+    <div class="ai-assistant" id="ai-assistant">
+        <div class="assistant-bubble" onclick="toggleAssistant()">
+            <div class="bubble-inner">
+                <div class="ai-avatar">
+                    <span class="avatar-gradient">AI</span>
+                </div>
+                <div class="ripple ripple-1"></div>
+                <div class="ripple ripple-2"></div>
+                <div class="ripple ripple-3"></div>
+            </div>
+        </div>
+
+        <div class="assistant-window" id="assistant-window">
+            <div class="window-header">
+                <div class="header-info">
+                    <div class="ai-avatar-small">AI</div>
+                    <div>
+                        <div class="header-title">AI Assistant</div>
+                        <div class="header-status">
+                            <span class="status-dot"></span>
+                            Online
+                        </div>
+                    </div>
+                </div>
+                <button class="close-btn" onclick="toggleAssistant()">×</button>
+            </div>
+
+            <div class="window-messages" id="messages">
+                <div class="chat-message assistant-message">
+                    <div class="message-avatar">AI</div>
+                    <div class="message-bubble">
+                        <p>Hello! 👋 I'm your AI assistant. I can help you explore our AI Solutions, Cloud Services,
+                            Data Engineering, and IT offerings. What would you like to know?</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="window-input">
+                <input type="text" id="message-input" placeholder="Ask me anything..."
+                    onkeypress="handleAssistantKey(event)" />
+                <button onclick="sendAssistantMessage()" class="send-btn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M18 2L9 11M18 2L12 18L9 11M18 2L2 8L9 11" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="design3_script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MHK Tech Inc - Pioneering AI & Data Technologies</title>
+    <link rel="stylesheet" href="design1_style.css">
+</head>
+<body>
+    <!-- 3D Background Elements -->
+    <canvas id="bg-canvas"></canvas>
+    
+    <!-- Navigation -->
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">⬡</span>
+                <span class="logo-text">MHK Tech Inc</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#industries">Industries</a></li>
+                <li><a href="#contact" class="cta-btn">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Pioneering AI &<br>
+                <span class="gradient-text">Data Technologies</span>
+            </h1>
+            <p class="hero-subtitle">Empower your business to realize the full power of data through innovative AI solutions</p>
+            <div class="hero-cta">
+                <button class="btn-primary">Get Started</button>
+                <button class="btn-secondary">Learn More</button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-cube cube-1"></div>
+            <div class="floating-cube cube-2"></div>
+            <div class="floating-cube cube-3"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Our Solutions</h2>
+        <div class="services-grid">
+            <div class="service-card glass">
+                <div class="service-icon">🧠</div>
+                <h3>AI Solutions</h3>
+                <p>Drive innovation and stay ahead of the competition</p>
+                <ul class="service-features">
+                    <li>Machine Learning</li>
+                    <li>Deep Learning</li>
+                    <li>Natural Language Processing</li>
+                    <li>Predictive Analytics</li>
+                </ul>
+                <a href="#" class="service-link">Learn More →</a>
+            </div>
+
+            <div class="service-card glass">
+                <div class="service-icon">☁️</div>
+                <h3>Cloud Solutions</h3>
+                <p>Streamline and scale business operations</p>
+                <ul class="service-features">
+                    <li>AWS & Azure Development</li>
+                    <li>Cloud Migrations</li>
+                    <li>Hybrid Cloud Solutions</li>
+                    <li>Security & Compliance</li>
+                </ul>
+                <a href="#" class="service-link">Learn More →</a>
+            </div>
+
+            <div class="service-card glass">
+                <div class="service-icon">💼</div>
+                <h3>IT Services</h3>
+                <p>Boost productivity and maximize growth</p>
+                <ul class="service-features">
+                    <li>Managed Services</li>
+                    <li>Consulting</li>
+                    <li>Application Development</li>
+                    <li>Migration & Support</li>
+                </ul>
+                <a href="#" class="service-link">Learn More →</a>
+            </div>
+
+            <div class="service-card glass">
+                <div class="service-icon">📊</div>
+                <h3>Data Engineering</h3>
+                <p>Manage, process and analyze data at scale</p>
+                <ul class="service-features">
+                    <li>Real-time Data Streaming</li>
+                    <li>Data Integration & ETL</li>
+                    <li>Data Lake Solutions</li>
+                    <li>BI & Reporting</li>
+                </ul>
+                <a href="#" class="service-link">Learn More →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Approach Section -->
+    <section class="approach">
+        <h2 class="section-title">How We Accelerate Your Transformation</h2>
+        <div class="approach-grid">
+            <div class="approach-card glass">
+                <div class="approach-number">01</div>
+                <h3>Consulting</h3>
+                <p>We excel in delivering efficient and custom-made solutions to specific business requirements</p>
+            </div>
+            <div class="approach-card glass">
+                <div class="approach-number">02</div>
+                <h3>Collaboration</h3>
+                <p>MHK teams collaborate with your team to align business requirements and achieve shared goals</p>
+            </div>
+            <div class="approach-card glass">
+                <div class="approach-number">03</div>
+                <h3>End to End Solutions</h3>
+                <p>Comprehensive data management, analysis, and ML/AI engineering services</p>
+            </div>
+            <div class="approach-card glass">
+                <div class="approach-number">04</div>
+                <h3>Adaptive Model</h3>
+                <p>Looking for something unique? Let's build it together</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget" id="chatbot">
+        <div class="chatbot-toggle" onclick="toggleChatbot()">
+            <span class="chatbot-icon">💬</span>
+        </div>
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <h4>AI Assistant</h4>
+                <button class="chatbot-close" onclick="toggleChatbot()">✕</button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="bot-message">
+                    <div class="message-bubble">
+                        Hello! 👋 I'm your AI assistant. How can I help you learn more about MHK Tech's solutions?
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="user-input" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="design1_script.js"></script>
+</body>
+</html>
