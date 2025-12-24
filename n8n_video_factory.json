@@ -1,0 +1,291 @@
+{
+    "name": "Open Source Video Factory",
+    "nodes": [
+        {
+            "parameters": {},
+            "id": "trigger-1",
+            "name": "When clicking \"Execute Workflow\"",
+            "type": "n8n-nodes-base.manualTrigger",
+            "typeVersion": 1,
+            "position": [
+                460,
+                340
+            ]
+        },
+        {
+            "parameters": {
+                "keepOnlySet": true,
+                "values": {
+                    "string": [
+                        {
+                            "name": "topic",
+                            "value": "The history of space exploration"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "id": "set-topic",
+            "name": "Set Topic",
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 2,
+            "position": [
+                680,
+                340
+            ]
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "https://api.groq.com/openai/v1/chat/completions",
+                "authentication": "genericCredentialType",
+                "genericAuthType": "httpHeaderAuth",
+                "sendHeaders": true,
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ]
+                },
+                "sendBody": true,
+                "bodyParameters": {
+                    "parameters": [
+                        {
+                            "name": "model",
+                            "value": "llama3-70b-8192"
+                        },
+                        {
+                            "name": "messages",
+                            "value": "={{ [{\"role\": \"user\", \"content\": \"Generate a 1-sentence interesting fact about '\" + $json.topic + \"'. Return ONLY JSON format: { \\\"fact\\\": \\\"...\\\", \\\"image_prompt\\\": \\\"...\\\" } \"}] }}"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "id": "groq-llm",
+            "name": "Groq LLM (Script)",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.1,
+            "position": [
+                900,
+                340
+            ],
+            "credentials": {
+                "httpHeaderAuth": {
+                    "id": "GROQ_AUTH_ID_PLACEHOLDER",
+                    "name": "Groq Header Auth"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "jsCode": "const content = $input.item.json.content || {};\nconst jsonString = $input.item.json.choices[0].message.content;\n\n// Basic JSON cleaning if needed\nlet parsed = {};\ntry {\n  parsed = JSON.parse(jsonString);\n} catch(e) {\n  parsed = { fact: \"Error parsing\", image_prompt: \"error\" };\n}\n\nreturn {\n  json: parsed\n};"
+            },
+            "id": "parse-json",
+            "name": "Parse LLM Output",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 1,
+            "position": [
+                1120,
+                340
+            ]
+        },
+        {
+            "parameters": {
+                "text": "={{ $json.fact }}",
+                "options": {
+                    "language": "en"
+                }
+            },
+            "id": "google-tts",
+            "name": "Google Translate TTS",
+            "type": "n8n-nodes-base.googleTranslate",
+            "typeVersion": 1,
+            "position": [
+                1340,
+                240
+            ]
+        },
+        {
+            "parameters": {
+                "fileName": "/tmp/video_audio.mp3",
+                "options": {}
+            },
+            "id": "save-audio",
+            "name": "Save Audio",
+            "type": "n8n-nodes-base.writeBinaryFile",
+            "typeVersion": 1,
+            "position": [
+                1560,
+                240
+            ]
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-xl-base-1.0",
+                "authentication": "genericCredentialType",
+                "genericAuthType": "httpHeaderAuth",
+                "sendBody": true,
+                "bodyParameters": {
+                    "parameters": [
+                        {
+                            "name": "inputs",
+                            "value": "={{ $json.image_prompt }}"
+                        }
+                    ]
+                },
+                "options": {
+                    "response": {
+                        "response": {
+                            "responseFormat": "file"
+                        }
+                    }
+                }
+            },
+            "id": "hf-image-gen",
+            "name": "HF Image Gen (SDXL)",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.1,
+            "position": [
+                1340,
+                460
+            ],
+            "credentials": {
+                "httpHeaderAuth": {
+                    "id": "HF_AUTH_ID_PLACEHOLDER",
+                    "name": "Hugging Face Auth"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "fileName": "/tmp/video_image.jpg",
+                "options": {}
+            },
+            "id": "save-image",
+            "name": "Save Image",
+            "type": "n8n-nodes-base.writeBinaryFile",
+            "typeVersion": 1,
+            "position": [
+                1560,
+                460
+            ]
+        },
+        {
+            "parameters": {
+                "command": "python3 /Users/kishore/Documents/AI_NOTES/notes/stitch_video.py /tmp/video_image.jpg /tmp/video_audio.mp3 /tmp/final_output.mp4"
+            },
+            "id": "stitch-video",
+            "name": "Execute Stitch Script",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                1800,
+                340
+            ]
+        }
+    ],
+    "connections": {
+        "When clicking \"Execute Workflow\"": {
+            "main": [
+                [
+                    {
+                        "node": "Set Topic",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Set Topic": {
+            "main": [
+                [
+                    {
+                        "node": "Groq LLM (Script)",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Groq LLM (Script)": {
+            "main": [
+                [
+                    {
+                        "node": "Parse LLM Output",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Parse LLM Output": {
+            "main": [
+                [
+                    {
+                        "node": "Google Translate TTS",
+                        "type": "main",
+                        "index": 0
+                    },
+                    {
+                        "node": "HF Image Gen (SDXL)",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Google Translate TTS": {
+            "main": [
+                [
+                    {
+                        "node": "Save Audio",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "HF Image Gen (SDXL)": {
+            "main": [
+                [
+                    {
+                        "node": "Save Image",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Save Audio": {
+            "main": [
+                [
+                    {
+                        "node": "Execute Stitch Script",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Save Image": {
+            "main": [
+                [
+                    {
+                        "node": "Execute Stitch Script",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "settings": {
+        "executionOrder": "v1"
+    },
+    "staticData": null,
+    "pinData": {}
+}

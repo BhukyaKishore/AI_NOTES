@@ -1,0 +1,487 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "345f9bfe-2cff-4ff2-a104-d5261bab4d47",
+      "name": "Chat Input",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -2656,
+        800
+      ],
+      "webhookId": "2c6a0c0e-4340-4545-8d5c-7e61da2d0186"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Standardize inputs safely using $input\n\nconst input = $input.first().json;\n\nlet title = '';\nlet angle = 'General';\nlet source = 'Unknown';\n\n// From Topic Strategist Agent\nif (input.output?.title) {\n  title = input.output.title;\n  angle = input.output.angle || 'General';\n  source = 'Schedule';\n\n// From Chat Input\n} else if (input.chatInput) {\n  title = input.chatInput;\n  angle = 'Custom Request';\n  source = 'Chat';\n\n}\n\nreturn [\n  {\n    json: {\n      title,\n      angle,\n      source,\n    },\n  },\n];\n"
+      },
+      "id": "d83fae5d-3b14-4005-8240-26626c7ca1c7",
+      "name": "Standardize Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1808,
+        784
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "prompt": "={{ $json.output.image_prompt }}",
+        "options": {
+          "size": "1024x1024"
+        }
+      },
+      "id": "cd4ee9e1-e703-4147-bc5c-6982f3ae21af",
+      "name": "Generate Image",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -960,
+        896
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "KJsG8Q0CHSZYt2qa",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "=data",
+        "name": "content.txt",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1nwDiE3ybU6AGetxQI6FFnXqLGcoNoOiV",
+          "mode": "list",
+          "cachedResultName": "linkedin",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1nwDiE3ybU6AGetxQI6FFnXqLGcoNoOiV"
+        },
+        "options": {}
+      },
+      "id": "20739da3-1b00-4a8a-bb2d-a8ce13064af5",
+      "name": "Create Google Doc",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -736,
+        624
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "DN21iXXT2eOePIyq",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks"
+            }
+          ]
+        }
+      },
+      "id": "27c68a87-bb4f-46b5-b3ea-152a7ad82680",
+      "name": "Weekly Schedule1",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -2640,
+        1088
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are the Chief Content Strategist for MHK Tech Inc. We target CTOs, CIOs, and Enterprise Founders.\n\nYour goal is to generate 1 high-impact LinkedIn content topic for this week based on these pillars:\n1. AI Agents in Enterprise (Beyond the Hype)\n2. Cloud Cost Optimization & Scalability\n3. Legacy System Modernization\n\nChoose ONE topic that feels timely and critical. \nOutput must include:\n- title: A catchy headline\n- angle: The unique perspective (e.g. \"Contrarian\", \"How-to\", \"Deep Dive\")\n- rationale: Why this matters now",
+        "hasOutputParser": true
+      },
+      "id": "911d2288-a3f8-4cf3-9ea4-de283a1d327f",
+      "name": "Topic Strategist Agent1",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.4,
+      "position": [
+        -2320,
+        1088
+      ]
+    },
+    {
+      "parameters": {
+        "model": "gpt-3.5-turbo",
+        "options": {}
+      },
+      "id": "6c760486-3d71-4c5d-b8f6-e81124ed28ed",
+      "name": "OpenAI GPT-4o1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [
+        -2320,
+        1296
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "KJsG8Q0CHSZYt2qa",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"title\": \"Why Your AI Strategy is Failing\",\n  \"angle\": \"Contrarian\",\n  \"source\": \"Schedule\"\n}"
+      },
+      "id": "d06a53e7-dc35-4d82-ad07-2241e870a422",
+      "name": "Topic Parser1",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        -2176,
+        1296
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a Global-Class LinkedIn Ghostwriter for MHK Tech Inc.\n\nContext:\nTopic: {{ $json.title }}\nAngle: {{ $json.angle }}\n\nTask:\nWrite a complete LinkedIn post (approx 200-300 words). \n\nStyle Guide:\n- Hook: First line must stop the scroll. Short, punchy, curiosity-inducing.\n- Body: Short paragraphs. Use whitespace. No fluff. No corporate jargon.\n- Value: Give actionable advice or deep insight.\n- CTA: End with a specific question to drive comments.\n- Hashtags: Include #MHKTech plus 3-5 relevant niche tags (e.g. #EnterpriseAI, #DigitalTransformation). Do NOT use generic tags like #Technology.",
+        "hasOutputParser": true
+      },
+      "id": "6ce1c919-e640-44b6-b10d-025dbfa0c099",
+      "name": "Pro Copywriter1",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.4,
+      "position": [
+        -1600,
+        784
+      ]
+    },
+    {
+      "parameters": {
+        "model": "gpt-3.5-turbo",
+        "options": {}
+      },
+      "id": "8614c3bc-ef90-4fcb-ab6e-9b45e5a6d38c",
+      "name": "OpenAI GPT-4o (Writer)1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [
+        -1600,
+        1008
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "KJsG8Q0CHSZYt2qa",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"hook\": \"Stop treating AI like a magic wand.\",\n  \"content\": \"Full post content here...\",\n  \"cta\": \"What's your biggest blocker?\",\n  \"hashtags\": \"#MHKTech #AI #Growth\"\n}"
+      },
+      "id": "65f89fc7-90a1-4015-b26d-59a786cf9dd8",
+      "name": "Content Parser1",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        -1456,
+        1008
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a Visual Director. \n\nCreate a detailed DALL-E 3 image prompt for this post:\n\"{{ $json.output.content }}\"\n\nGuidelines for Image:\n- Style: High-end Editorial Tech Illustration, Flat Vector or Isomeric 3D.\n- Colors: Professional Blue, Deep Purple, Clean White (MHK Tech Palette).\n- Vibe: Sophisticated, Future-forward, Clean.\n- No Text: Do not include text in the image.\n- Ratio: Landscape (16:9).",
+        "hasOutputParser": true
+      },
+      "id": "1a3ddb82-cd6a-462a-a328-a3bfa8cdb660",
+      "name": "Visual Director1",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.4,
+      "position": [
+        -1296,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "model": "gpt-3.5-turbo",
+        "options": {}
+      },
+      "id": "eec9eaba-3077-42d1-8f45-3d1c2c2432bf",
+      "name": "OpenAI GPT-4o (Visual)1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [
+        -1296,
+        1040
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "KJsG8Q0CHSZYt2qa",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"image_prompt\": \"Isometric 3D illustration...\"\n}"
+      },
+      "id": "fa42f92c-5f95-4a2a-a3c4-128217e0888a",
+      "name": "Visual Parser1",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        -1152,
+        1040
+      ]
+    },
+    {
+      "parameters": {
+        "name": "image.png",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "id": "f5419335-77f6-434e-b592-3babf0ebca01",
+      "name": "Upload Image to Drive1",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -672,
+        896
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "DN21iXXT2eOePIyq",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "4b2f324b-4562-4571-9e80-e181e271bd58",
+      "name": "Format Text Content1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [
+        -1136,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "jsonToBinary",
+        "options": {
+          "fileName": "content.txt"
+        }
+      },
+      "id": "9227b896-feec-4b50-8b44-18288ac07f92",
+      "name": "Create Text File1",
+      "type": "n8n-nodes-base.moveBinaryData",
+      "typeVersion": 1,
+      "position": [
+        -928,
+        624
+      ]
+    }
+  ],
+  "connections": {
+    "Chat Input": {
+      "main": [
+        [
+          {
+            "node": "Standardize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Standardize Input": {
+      "main": [
+        [
+          {
+            "node": "Pro Copywriter1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image": {
+      "main": [
+        [
+          {
+            "node": "Upload Image to Drive1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly Schedule1": {
+      "main": [
+        [
+          {
+            "node": "Topic Strategist Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Topic Strategist Agent1": {
+      "main": [
+        [
+          {
+            "node": "Standardize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI GPT-4o1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Topic Strategist Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Topic Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Topic Strategist Agent1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pro Copywriter1": {
+      "main": [
+        [
+          {
+            "node": "Visual Director1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Format Text Content1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI GPT-4o (Writer)1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Pro Copywriter1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Pro Copywriter1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Visual Director1": {
+      "main": [
+        [
+          {
+            "node": "Generate Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI GPT-4o (Visual)1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Visual Director1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Visual Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Visual Director1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Text Content1": {
+      "main": [
+        [
+          {
+            "node": "Create Text File1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Text File1": {
+      "main": [
+        [
+          {
+            "node": "Create Google Doc",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "62842d9f0d6be49bf8ac74820a2d9d103f0ea587abe76651dd6804c5f1d68e61"
+  }
+}
