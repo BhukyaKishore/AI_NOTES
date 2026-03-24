@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MHK Tech Inc | Innovate. Accelerate. Transform.</title>
+    <meta name="description"
+        content="MHK Tech Inc provides custom-built intelligent data products, AI-driven innovation, and scalable cloud-based business operations.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js for 3D Elements -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <img src="assets/logo.png" alt="MHK Tech" class="logo-img">
+            </a>
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#about">Who we are</a></li>
+                    <li><a href="#services">What we do</a></li>
+                    <li><a href="#products">Our Products</a></li>
+                    <li><a href="#careers">Join Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="#contact" class="btn btn-outline">Contact Us</a>
+                <div class="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <!-- 3D Canvas Container -->
+        <div id="canvas-container"></div>
+
+        <div class="container hero-content">
+            <h1 class="hero-title">
+                AI Platforms That Actually Deliver Results
+            </h1>
+            <p class="hero-subtitle animate-text" style="--delay: 0.2s">
+                Sapient Bodhi and Sapient Slingshot can help you drive business growth and captivate your audience.
+            </p>
+
+            <!-- AI Search Bar -->
+            <div class="ai-search-wrapper animate-text" style="--delay: 0.4s">
+                <div class="ai-search-bar">
+                    <input type="text" placeholder="What can we solve for you?">
+                    <button class="search-submit"><i class="fas fa-arrow-up"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="trust-bar">
+        <div class="container">
+            <p class="trust-label">Trusted by Industry Leaders</p>
+            <div class="client-logos">
+                <!-- Placeholders for Client Logos - Users can replace these -->
+                <div class="client-logo"><i class="fas fa-building"></i> PFIZER</div>
+                <div class="client-logo"><i class="fas fa-industry"></i> TETRA TECH</div>
+                <div class="client-logo"><i class="fas fa-shield-alt"></i> ICW GROUP</div>
+                <div class="client-logo"><i class="fas fa-bolt"></i> ENERGY CO</div>
+                <div class="client-logo"><i class="fas fa-film"></i> MEDIA GROUP</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What We Do</h2>
+                <p class="section-desc">Comprehensive solutions to drive your digital transformation.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card glass-card">
+                    <div class="service-icon"><i class="fas fa-database"></i></div>
+                    <h3>Data Engineering</h3>
+                    <p>Building robust pipelines and architecture to turn raw data into actionable insights.</p>
+                    <a href="#" class="learn-more">Learn more <i class="fas fa-chevron-right"></i></a>
+                </div>
+                <div class="service-card glass-card">
+                    <div class="service-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Data Science & AI</h3>
+                    <p>Leveraging machine learning and advanced analytics to predict trends and automate decisions.</p>
+                    <a href="#" class="learn-more">Learn more <i class="fas fa-chevron-right"></i></a>
+                </div>
+                <div class="service-card glass-card">
+                    <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>IT Solutions</h3>
+                    <p>End-to-end software development, system integration, and enterprise application support.</p>
+                    <a href="#" class="learn-more">Learn more <i class="fas fa-chevron-right"></i></a>
+                </div>
+                <div class="service-card glass-card">
+                    <div class="service-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>Cloud Solutions</h3>
+                    <p>Scalable, secure, and efficient cloud infrastructure management and migration services.</p>
+                    <a href="#" class="learn-more">Learn more <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transformation Process -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How We Transform</h2>
+            </div>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <h3>Consulting</h3>
+                    <p>Understanding your unique challenges and mapping out a strategic roadmap.</p>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <h3>Collaboration</h3>
+                    <p>Working closely with your teams to co-create solutions that fit your culture.</p>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <h3>Solutioning</h3>
+                    <p>Design, build, and deploy scalable technologies that drive real business value.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries -->
+    <section class="industries" id="industries">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Industries We Serve</h2>
+            </div>
+            <div class="industries-flex">
+                <div class="industry-tag">Finance</div>
+                <div class="industry-tag">Healthcare</div>
+                <div class="industry-tag">Energy & Utilities</div>
+                <div class="industry-tag">Media & Entertainment</div>
+                <div class="industry-tag">Retail</div>
+                <div class="industry-tag">Manufacturing</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="#" class="footer-logo">MHK.Tech</a>
+                <p>Innovating for a better tomorrow using the power of Data and AI.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#careers">Careers</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Data Engineering</a></li>
+                    <li><a href="#">AI & ML</a></li>
+                    <li><a href="#">Cloud Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Locations</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Texas, USA</p>
+                <p><i class="fas fa-map-marker-alt"></i> Hyderabad, India</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 MHK Tech Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
