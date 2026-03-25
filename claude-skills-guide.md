@@ -55,10 +55,6 @@ When you repeatedly tell Claude "first do X, then Y, then run Z script, and foll
 .claude/skills/<skill-name>/SKILL.md
 ```
 
-**Plugin skills** (distributed as part of a plugin):
-```
-<plugin-root>/skills/<skill-name>/SKILL.md
-```
 
 ---
 
